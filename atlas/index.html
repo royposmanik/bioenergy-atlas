@@ -171,6 +171,8 @@ body:not(.can-dl) .figb{display:none}
 .dgg label.f b{color:var(--ink);font-variant-numeric:tabular-nums}
 .dgh{font-size:14px;color:var(--mute);margin:8px 0 0;max-width:none}
 .dgw p{margin:6px 0;max-width:none}
+.dgeq{margin:10px 0 0;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:14px;max-width:none;line-height:1.7}
+.dgeq .num{display:inline;font-variant-numeric:tabular-nums;font-weight:600}
 .dgw .w{font-weight:600}
 .dgscroll{overflow-x:auto}
 .dsvg{width:100%;max-width:980px;margin-inline:auto!important;min-width:620px;height:auto;display:block;margin:8px 0 6px}
@@ -412,6 +414,9 @@ const T = {
   dgHint:'For screening and early design, not a detailed engineering study. Assumes feed at 1,000 kg/m³, methane at 35.8 MJ/m³, 4.19 kJ/kg·K to warm the feed plus 25% for tank losses, and a 90% efficient gas boiler for displaced heat.',
   dgRFresh:'Fresh waste collected', dgRVs:'Volatile solids fed', dgRWater:'Dilution water', dgRWork:'Working volume', dgRCh4:'Methane a day', dgREg:'Methane energy a year', dgRElG:'Electricity a year, gross', dgRHeat:'Engine heat a year', dgRHd:'Heat to warm the digester a year',
   dgRtGrid:'Avoided: grid electricity', dgRtHeat:'Avoided: heat replacing a gas boiler', dgRtMan:'Avoided: methane from manure storage', dgRtLeak:'Methane leaking from the plant', dgRSrc:'Electricity from', dgRFac:'Emission factor, g CO₂/kWh',
+  dgMode:'How methane is calculated', dgMVs:'From volatile solids: VS × B₀ × efficiency', dgMToc:'From flow and organic carbon: Qm = Q·E·M·Sin', dgSin:'Influent organic carbon Sin, g TOC per litre', dgM:'M, m³ CH₄ per kg TOC removed', dgE:'Efficiency E: share of the influent TOC removed', dgB0s:'Methane potential B₀ for the storage estimate, m³ CH₄ per kg VS',
+  dgSinH:'Sin is total TOC, suspended and soluble. Taking volatile solids as 50% carbon gives {s} g/L for this feed. Effluent Sout = Sin × (1 − E) = {so} g/L.', dgMH:'If all the removed carbon became biogas with {c}% methane, M would be {m} (22.4 m³ of gas per 12 kg of carbon); carbon built into new bacteria lowers it.', dgEH:'The volatile-solids settings above correspond to E of about {e}.', dgEqM:'That is {kg} kg of methane a day, with {e} of the influent TOC removed.',
+  dgRSout:'Effluent organic carbon Sout', dgRTocRem:'Organic carbon removed', dgRCh4kg:'Methane a day, by mass',
   dgSh1:'Design inputs', dgSh2:'Results', dgSh3:'CO2 comparison', dgFile:'digester',
   src8:'Digester design: manure amounts and solids follow ASABE D384.2; methane potentials (B₀) and the methane conversion factors of manure storage follow the IPCC 2019 Refinement (Vol. 4, Ch. 10). Methane is 0.67 kg/m³ with GWP100 = 28. Tanks are sized at up to 3,000 m³ each with height half the diameter, plug-flow channels at 1,500 m³ and 4 m deep, lagoons 5 m deep.',
   brand:'Bioenergy atlas', h1a:'Organic waste could supply ', h1b:" of the world's primary energy through anaerobic digestion", about:'about {v}',
@@ -500,6 +505,9 @@ const T = {
   dgHint:'לבחינה ולתכנון ראשוני, לא תכנון הנדסי מפורט. הנחות: צפיפות הזנה 1,000 ק״ג למ״ק, מתאן ב-35.8 MJ למ״ק, 4.19 kJ לק״ג·K לחימום ההזנה ועוד 25% לאיבודי חום מהמיכל, ודוד גז בנצילות 90% לחום שמוחלף.',
   dgRFresh:'פסולת טרייה שנאספת', dgRVs:'מוצקים נדיפים בהזנה', dgRWater:'מי דילול', dgRWork:'נפח עבודה', dgRCh4:'מתאן ביום', dgREg:'אנרגיית מתאן בשנה', dgRElG:'חשמל בשנה, ברוטו', dgRHeat:'חום מהמנוע בשנה', dgRHd:'חום לחימום המעכל בשנה',
   dgRtGrid:'נחסך: חשמל מהרשת', dgRtHeat:'נחסך: חום במקום דוד גז', dgRtMan:'נחסך: מתאן מאחסון זבל', dgRtLeak:'מתאן שדולף מהמתקן', dgRSrc:'מקור החשמל', dgRFac:'מקדם פליטה, גרם CO₂ לקוט״ש',
+  dgMode:'אופן חישוב המתאן', dgMVs:'לפי מוצקים נדיפים: VS × B₀ × נצילות', dgMToc:'לפי ספיקה ופחמן אורגני: Qm = Q·E·M·Sin', dgSin:'פחמן אורגני בכניסה Sin, גרם TOC לליטר', dgM:'M, מ״ק CH₄ לק״ג TOC שהוסר', dgE:'נצילות E: החלק מה-TOC בכניסה שמוסר', dgB0s:'פוטנציאל מתאן B₀ לחישוב האחסון, מ״ק CH₄ לק״ג VS',
+  dgSinH:'Sin הוא ה-TOC הכולל, מרחף ומומס. אם המוצקים הנדיפים הם 50% פחמן, בהזנה זו מתקבל {s} גרם לליטר. ביציאה Sout = Sin × (1 − E) = {so} גרם לליטר.', dgMH:'אילו כל הפחמן שהוסר היה הופך לביוגז עם {c}% מתאן, M היה {m} (22.4 מ״ק גז ל-12 ק״ג פחמן); פחמן שנבנה לחיידקים חדשים מקטין אותו.', dgEH:'הגדרות המוצקים הנדיפים למעלה שקולות ל-E של כ-{e}.', dgEqM:'כלומר {kg} ק״ג מתאן ביום, כשמוסרים {e} מה-TOC בכניסה.',
+  dgRSout:'פחמן אורגני ביציאה Sout', dgRTocRem:'פחמן אורגני שהוסר', dgRCh4kg:'מתאן ביום, לפי מסה',
   dgSh1:'נתוני תכנון', dgSh2:'תוצאות', dgSh3:'השוואת CO2', dgFile:'meakel',
   src8:'תכנון מעכל: כמויות הזבל והמוצקים לפי ASABE D384.2; פוטנציאל המתאן (B₀) ומקדמי ההמרה למתאן של אחסון זבל לפי IPCC 2019 Refinement (כרך 4, פרק 10). מתאן 0.67 ק״ג למ״ק, GWP100 = 28. מיכלים עד 3,000 מ״ק כל אחד בגובה של חצי הקוטר, תעלות זרימת בוכנה עד 1,500 מ״ק בעומק 4 מ׳, לגונות בעומק 5 מ׳.',
   brand:'אטלס ביואנרגיה', h1a:'פסולת אורגנית יכולה לספק ', h1b:' מהאנרגיה הראשונית בעולם באמצעות עיכול אנאירובי', about:'כ-{v}',
@@ -1396,7 +1404,7 @@ const DT = {
   plug:{n:'Plug flow (37 °C)', n_he:'זרימת בוכנה (37°C)', hrt:25, td:37, eff:75, ts:13, olr:[1,4], heat:1},
   lagoon:{n:'Covered lagoon, unheated', n_he:'לגונה מכוסה, ללא חימום', hrt:45, td:null, eff:60, ts:3, olr:[0.1,0.5], heat:0},
 };
-const DGDEF = {f:'dairy', n:500, q:68, col:90, ts:12.5, vs:84, b0:0.24, eff:80, dt:'cstr', hrt:25, td:37, tf:18, head:15, ch4:60, el:38, th:45, hrs:8000, par:8, hu:50, cty:'ISR', av:true, mcf:17, leak:2};
+const DGDEF = {f:'dairy', n:500, q:68, col:90, ts:12.5, vs:84, b0:0.24, eff:80, dt:'cstr', hrt:25, td:37, tf:18, head:15, ch4:60, el:38, th:45, hrs:8000, par:8, hu:50, cty:'ISR', av:true, mcf:17, leak:2, mode:'vs', sin:42, m:1.12, etoc:34};
 const DGFOS = [['dgCoal', 1000], ['dgOil', 780], ['dgGas', 400]]; // g CO2 per kWh, direct emissions of typical plants
 const dgN = v => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 100 ? d3.format(',.0f')(v) : d3.format(',.3~r')(v);
 function dgGeo(dt, V){
@@ -1413,7 +1421,9 @@ function dgCalc(d){
   const W = d.ts > T_.ts ? TS/(T_.ts/100) - M : 0;              // dilution water, kg a day
   const vin = (M + W)/1000, vw = vin*d.hrt, vt = vw*(1 + d.head/100); // m³ a day, m³, m³
   const olr = vw ? VS/vw : null;
-  const ch4 = VS*d.b0*d.eff/100, gas = ch4/(d.ch4/100);          // m³ a day
+  // methane: from volatile solids (VS × B0 × efficiency) or from flow and organic carbon, Qm = Q·(Sin − Sout)·M = Q·E·M·Sin
+  const toc = d.mode === 'toc', sout = d.sin*(1 - d.etoc/100);
+  const ch4 = toc ? vin*(d.sin - sout)*d.m : VS*d.b0*d.eff/100, gas = ch4/(d.ch4/100);          // m³ a day
   const eg = ch4*365*35.8/3.6/1000;                              // MWh of methane a year
   const elG = eg*d.el/100, kwe = d.hrs ? elG*1000/d.hrs : 0, elN = elG*(1 - d.par/100);
   const heat = eg*d.th/100, td = T_.heat ? d.td : d.tf;
@@ -1423,12 +1433,12 @@ function dgCalc(d){
   const tGrid = ci != null ? elN*ci/1000 : 0, tHeat = hUsed*0.202/0.9;
   const tMan = d.av ? VS*365*d.b0*d.mcf/100*0.67/1000*28 : 0;
   const tLeak = ch4*365*d.leak/100*0.67/1000*28;
-  return {F, T_, M, TS, VS, W, vin, vw, vt, olr, ch4, gas, eg, elG, kwe, elN, heat, hd, spare, hUsed, c, ci, tGrid, tHeat, tMan, tLeak,
+  return {toc, sout, F, T_, M, TS, VS, W, vin, vw, vt, olr, ch4, gas, eg, elG, kwe, elN, heat, hd, spare, hUsed, c, ci, tGrid, tHeat, tMan, tLeak,
     tot: tGrid + tHeat + tMan - tLeak, geo: dgGeo(d.dt, vt), effK: 0.1*d.hrt/(1 + 0.1*d.hrt)*100};
 }
 const dgU = (F, one) => L(F, one ? 'u1' : 'u');
 function dgInputs(){
-  const d = S.d, F = DF[d.f], heated = DT[d.dt].heat, lc = he() ? 'he' : 'en';
+  const d = S.d, F = DF[d.f], heated = DT[d.dt].heat, lc = he() ? 'he' : 'en', toc = d.mode === 'toc';
   const num = (k, lab, o={}) => `<label class="f${o.wide?' wide':''}">${lab}<input type="number" id="dg-${k}" value="${d[k]}" min="${o.min ?? 0}"${o.max != null ? ` max="${o.max}"` : ''} step="${o.step ?? 'any'}"${o.dis ? ' disabled' : ''}></label>`;
   const rng = (k, lab, min, max) => `<label class="f wide"><span>${lab} <b id="dgv-${k}">${d[k]}%</b></span><input type="range" id="dg-${k}" min="${min}" max="${max}" step="1" value="${d[k]}"></label>`;
   const sel = (k, lab, opts) => `<label class="f wide">${lab}<select id="dg-${k}">${opts.map(([v, n]) => `<option value="${esc(v)}"${v === d[k] ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
@@ -1441,9 +1451,10 @@ function dgInputs(){
     ${rng('col', t('dgCol'), 0, 100)}
     ${num('ts', t('dgTS'), {max: 100})}
     ${num('vs', t('dgVS'), {max: 100})}
-    ${num('b0', t('dgB0'), {max: 0.7, step: 0.01, wide: 1})}
-   </div><p class="dgh" id="dg-bioh"></p>
-    <div class="dgg" style="margin-top:8px">${rng('eff', t('dgEff'), 20, 100)}</div><p class="dgh" id="dg-effh"></p></div>
+    ${sel('mode', t('dgMode'), [['vs', t('dgMVs')], ['toc', t('dgMToc')]])}
+    ${toc ? `${num('sin', t('dgSin'), {step: 0.1})}${num('m', t('dgM'), {max: 1.9, step: 0.01})}` : num('b0', t('dgB0'), {max: 0.7, step: 0.01, wide: 1})}
+   </div>${toc ? `<p class="dgh" id="dg-sinh"></p><p class="dgh" id="dg-mh"></p>` : `<p class="dgh" id="dg-bioh"></p>`}
+    <div class="dgg" style="margin-top:8px">${toc ? rng('etoc', t('dgE'), 0, 100) : rng('eff', t('dgEff'), 20, 100)}</div><p class="dgh" id="dg-effh"></p>${toc ? `<p class="dgeq" id="dg-eq"></p>` : ''}</div>
    <div class="dgc"><h3>${t('dgDig')}</h3><div class="dgg">
     ${sel('dt', t('dgDt'), Object.entries(DT).map(([k, v]) => [k, L(v)]))}
     ${num('hrt', t('dgHrt'), {min: 1, step: 1})}
@@ -1463,13 +1474,19 @@ function dgInputs(){
     ${sel('cty', t('dgCty'), ctys)}
     <label class="chk wide"><input type="checkbox" id="dg-av"${d.av ? ' checked' : ''}>${t('dgAv')}</label>
     ${num('mcf', t('dgMcf'), {max: 100, dis: !d.av})}
+    ${toc ? num('b0', t('dgB0s'), {max: 0.7, step: 0.01, dis: !d.av}) : ''}
     ${num('leak', t('dgLeak'), {max: 20})}
    </div></div>`;
 }
 function dgUpdate(){
   const d = S.d, r = dgCalc(d), F = r.F, T_ = r.T_, bd = v => `<bdi>${esc(v)}</bdi>`;
-  $('dg-bioh').textContent = t('dgBio', {p: pct(d.b0/0.5*100)});
-  $('dg-effh').textContent = t('dgEffH', {h: d.hrt, p: pct(r.effK)});
+  if (r.toc){ const s0 = r.vin ? r.VS*0.5/r.vin : null;
+    $('dg-sinh').textContent = t('dgSinH', {s: dgN(s0), so: dgN(r.sout)});
+    $('dg-mh').textContent = t('dgMH', {c: d.ch4, m: d3.format('.2f')(22.4/12*d.ch4/100)});
+    $('dg-effh').textContent = t('dgEH', {e: pct(d.b0*d.eff/100/(0.5*d.m)*100)});
+    $('dg-eq').innerHTML = `<span class="num">Q<sub>m</sub> = Q · (S<sub>in</sub> − S<sub>out</sub>) · M = ${dgN(r.vin)} m³/d × (${dgN(d.sin)} − ${dgN(r.sout)}) kg/m³ × ${dgN(d.m)} m³/kg = ${dgN(r.ch4)} m³ CH₄/d</span><br>${t('dgEqM', {kg: `<bdi>${dgN(r.ch4*0.67)}</bdi>`, e: pct(d.etoc)})}`; }
+  else { $('dg-bioh').textContent = t('dgBio', {p: pct(d.b0/0.5*100)});
+    $('dg-effh').textContent = t('dgEffH', {h: d.hrt, p: pct(r.effK)}); }
   $('dg-sum').textContent = t('dgSum', {n: dgN(d.n), u: dgU(F), dt: L(T_), h: d.hrt});
   $('dg-big').textContent = dgN(r.elN);
   const g = r.geo, f1 = v => d3.format(',.1f')(v);
@@ -1522,17 +1539,19 @@ function dgDraw(r){
   arr(625, 150, 752, 150); tx(688, 174, t('dgHeatB'), {m: 1}); tx(688, 194, `${dgN(r.heat)} MWh/y`);
   const sv = $('dsvg'); sv.setAttribute('viewBox', `0 0 ${W} ${H}`); sv.innerHTML = p.join('');
 }
+function dgTocDef(){ const d = S.d, r = dgCalc({...d, mode:'vs'}); d.sin = +(r.vin ? r.VS*0.5/r.vin : 0).toPrecision(3); d.m = +(22.4/12*d.ch4/100).toFixed(2); d.etoc = Math.round(Math.min(100, d.b0*d.eff/100/(0.5*d.m)*100)); }
 function dgSet(k){
   const d = S.d;
   if (k === 'f'){ const F = DF[d.f]; Object.assign(d, {n: F.N, q: F.q, col: F.col, ts: F.ts, vs: F.vs, b0: F.b0, mcf: F.mcf}); }
   if (k === 'dt'){ const T_ = DT[d.dt]; d.hrt = T_.hrt; d.eff = T_.eff; if (T_.td) d.td = T_.td; }
+  if (k === 'f' || k === 'dt' || k === 'mode') dgTocDef();
 }
 function initDig(){
   S.d = {...DGDEF, ...(S.d || {})}; if (!DF[S.d.f]) S.d.f = 'dairy'; if (!DT[S.d.dt]) S.d.dt = 'cstr';
   dgInputs(); dgUpdate();
   $('dg-in').addEventListener('input', e => { const el = e.target, k = el.id?.startsWith('dg-') ? el.id.slice(3) : null; if (!k || !(k in S.d)) return;
     if (el.type === 'checkbox'){ S.d[k] = el.checked; dgInputs(); }
-    else if (el.tagName === 'SELECT'){ S.d[k] = el.value; if (k === 'f' || k === 'dt'){ dgSet(k); dgInputs(); } }
+    else if (el.tagName === 'SELECT'){ S.d[k] = el.value; if (k === 'f' || k === 'dt' || k === 'mode'){ dgSet(k); dgInputs(); } }
     else { const v = parseFloat(el.value); if (!isFinite(v) || v < 0) return; S.d[k] = v; if (el.type === 'range') $('dgv-' + k).textContent = v + '%'; }
     dgUpdate(); save(); });
 }
@@ -1540,14 +1559,14 @@ function buildDigBook(X){
   const d = S.d, r = dgCalc(d), F = r.F, T_ = r.T_, lab = id => { const el = $('dg-' + id)?.closest('label'); return el ? el.firstChild.textContent.trim() || el.textContent.trim() : id; };
   r.dims = $('dg-out').children[1]?.querySelector('b')?.textContent || '';
   const inRows = [[t('hItem'), t('hValue')],
-    [t('dgType'), L(F)], [lab('n'), d.n], [lab('q'), F.fixQ ? 1000 : d.q], [t('dgCol') + ' (%)', d.col], [t('dgTS'), d.ts], [t('dgVS'), d.vs], [t('dgB0'), d.b0], [t('dgEff') + ' (%)', d.eff], [],
+    [t('dgType'), L(F)], [lab('n'), d.n], [lab('q'), F.fixQ ? 1000 : d.q], [t('dgCol') + ' (%)', d.col], [t('dgTS'), d.ts], [t('dgVS'), d.vs], [t('dgMode'), d.mode === 'toc' ? t('dgMToc') : t('dgMVs')], [t('dgB0'), d.b0], ...(d.mode === 'toc' ? [[t('dgSin'), d.sin], [t('dgM'), d.m], [t('dgE') + ' (%)', d.etoc]] : [[t('dgEff') + ' (%)', d.eff]]), [],
     [t('dgDt'), L(T_)], [t('dgHrt'), d.hrt], [t('dgHead'), d.head], [t('dgTd'), T_.heat ? d.td : d.tf], [t('dgTf'), d.tf], [t('dgCh4'), d.ch4], [],
     [t('dgEl'), d.el], [t('dgTh'), d.th], [t('dgHrs'), d.hrs], [t('dgPar'), d.par], [t('dgHu'), d.hu], [],
     [t('dgCty'), r.c ? cn(r.c) : ''], [t('dgAv'), d.av ? t('yes') : t('no')], [t('dgMcf'), d.mcf], [t('dgLeak'), d.leak], [t('exported'), todayStr()]];
   const outRows = [[t('hItem'), t('hValue'), t('hUnit')],
     [t('dgRFresh'), r3(r.M/1000), 't/d'], [t('dgRVs'), r3(r.VS), 'kg/d'], [t('dgRWater'), r3(r.W/1000), 'm³/d'], [t('dgFeed'), r3(r.vin), 'm³/d'], [],
     [t('dgRWork'), r3(r.vw), 'm³'], [t('dgOV'), r3(r.vt), 'm³'], [t(r.geo.kind === 'tank' ? 'dgOTank' : r.geo.kind === 'plug' ? 'dgOPlug' : 'dgOLag'), r.dims, ''], [t('dgOOlr'), r3(r.olr), 'kg VS/m³·d'], [],
-    [t('dgOGas'), r3(r.gas), 'm³/d'], [t('dgRCh4'), r3(r.ch4), 'm³/d'], [t('dgREg'), r3(r.eg), 'MWh/y'], [],
+    ...(r.toc ? [[t('dgRSout'), r3(r.sout), 'g/L'], [t('dgRTocRem'), r3(r.vin*(d.sin - r.sout)), 'kg/d']] : []), [t('dgOGas'), r3(r.gas), 'm³/d'], [t('dgRCh4'), r3(r.ch4), 'm³/d'], [t('dgRCh4kg'), r3(r.ch4*0.67), 'kg/d'], [t('dgREg'), r3(r.eg), 'MWh/y'], [],
     [t('dgOKw'), r3(r.kwe), 'kW'], [t('dgRElG'), r3(r.elG), 'MWh/y'], [t('dgBigLab'), r3(r.elN), 'MWh/y'], [t('dgRHeat'), r3(r.heat), 'MWh/y'], [t('dgRHd'), r3(r.hd), 'MWh/y'], [t('dgOHeat'), r3(r.spare), 'MWh/y'], [],
     [t('dgRtGrid'), r3(r.tGrid), 't CO₂/y'], [t('dgRtHeat'), r3(r.tHeat), 't CO₂/y'], [t('dgRtMan'), r3(r.tMan), 't CO₂e/y'], [t('dgRtLeak'), r3(-r.tLeak), 't CO₂e/y'], [t('dgOCo2'), r3(r.tot), 't CO₂e/y']];
   const cmpRows = [[t('dgRSrc'), t('dgRFac'), t('dgCmpH') + ' (t/y)'],
