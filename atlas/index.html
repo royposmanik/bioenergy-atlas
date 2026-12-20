@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bioenergy atlas</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2310291d%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2233%22%20r%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22%23a9c3b1%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M10%2033h44M32%2011c-8%207-8%2037%200%2044M32%2011c8%207%208%2037%200%2044%22%20fill%3D%22none%22%20stroke%3D%22%23a9c3b1%22%20stroke-width%3D%222%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M32%2015c9%2010%2013%2017%2013%2025a13%2013%200%200%201-26%200c0-8%204-15%2013-25z%22%20fill%3D%22%230aac23%22%20stroke%3D%22%2310291d%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M32%2029c4%205%206%208%206%2012a6%206%200%200%201-12%200c0-4%202-7%206-12z%22%20fill%3D%22%23e3f7d2%22%2F%3E%3C%2Fsvg%3E">
-<meta name="claude:search" content="An interactive world atlas, in English and Hebrew, of energy and electricity consumption, GDP, carbon dioxide emissions and municipal waste generation by country and region, from 1990 to 2024. A built-in anaerobic digestion simulator estimates how much biogas and biomethane each country, region or the world could make from food waste, green waste, food-industry residues such as slaughterhouse waste, whey, vinasse and palm oil mill effluent, cattle, pig and poultry manure, crop residues and sewage sludge, with adjustable capture rates and methane yields. Results export to an Excel workbook and each chart saves as a PNG or SVG image. A free-text box asks Claude to set up a chart from a plain-language request. A chart builder draws bubble charts of any two indicators, exports its data to Excel, with bubble size, colour by region or income, a year slider and smooth playback that glides between years, and saves the year-by-year animation as an MP4 video. It looks like a deep green atlas with a choropleth world map, trend charts, scatter plots and ranked bar charts.">
+<meta name="claude:search" content="An interactive world atlas, in English and Hebrew, of energy and electricity consumption, GDP, carbon dioxide emissions and municipal waste generation by country and region, from 1990 to 2024. A digester design tool sizes an anaerobic digester for one farm from herd size, manure discharge, solids, methane potential and digester efficiency, and compares its electricity and CO2 savings with coal, oil, gas and national grids. A built-in anaerobic digestion simulator estimates how much biogas and biomethane each country, region or the world could make from food waste, green waste, food-industry residues such as slaughterhouse waste, whey, vinasse and palm oil mill effluent, cattle, pig and poultry manure, crop residues and sewage sludge, with adjustable capture rates and methane yields. Results export to an Excel workbook and each chart saves as a PNG or SVG image. A free-text box asks Claude to set up a chart from a plain-language request. A chart builder draws bubble charts of any two indicators, exports its data to Excel, with bubble size, colour by region or income, a year slider and smooth playback that glides between years, and saves the year-by-year animation as an MP4 video. It looks like a deep green atlas with a choropleth world map, trend charts, scatter plots and ranked bar charts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&family=Heebo:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -162,6 +162,27 @@ body:not(.can-dl) .figb{display:none}
 .exp button{background:var(--acc);color:#fff;border-color:var(--acc)}
 .num{unicode-bidi:isolate;direction:ltr;display:inline-block}
 .row .n,.fsrow .v,.chart-h b,.chart-h .d{unicode-bidi:plaintext}
+.dg{display:grid;gap:14px}
+.dgc{background:var(--panel);border-radius:12px;padding:14px 16px}
+.dgc h3{margin:0 0 10px}
+.dgg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px 14px;align-items:end}
+.dgg .f input,.dgg .f select{width:100%}
+.dgg .wide{grid-column:1/-1}
+.dgg label.f b{color:var(--ink);font-variant-numeric:tabular-nums}
+.dgh{font-size:14px;color:var(--mute);margin:8px 0 0;max-width:none}
+.dgw p{margin:6px 0;max-width:none}
+.dgw .w{font-weight:600}
+.dgscroll{overflow-x:auto}
+.dsvg{width:100%;max-width:980px;margin-inline:auto!important;min-width:620px;height:auto;display:block;margin:8px 0 6px}
+.dsvg text{fill:var(--ink);font-size:16px}
+.dsvg text.m{fill:var(--mute);font-size:15px}
+.dsvg .bx{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.dsvg .liq{fill:color-mix(in srgb,var(--s3) 30%,var(--bg));stroke:var(--s3);stroke-width:2}
+.dsvg .gas{fill:color-mix(in srgb,var(--s4) 35%,var(--bg));stroke:var(--s4);stroke-width:2}
+.dsvg .ln{stroke:var(--mute);stroke-width:2}
+.dsvg .ah{fill:var(--mute)}
+.row.bio .tr i{background:var(--s6)}
+.row.fos .tr i{background:var(--mute)}
 @media(max-width:900px){header .top,.grid2,.sim{grid-template-columns:minmax(0,1fr)}.res{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}nav.scroll{position:static}}
 @media(max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}.fsrow .sl{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto}
  table{font-size:13px}}
@@ -193,7 +214,7 @@ body:not(.can-dl) .figb{display:none}
   </div>
  </div>
 </header>
-<nav class="scroll" data-ta="navAria" aria-label="Sections"><a href="#atlas" data-t="navMap">Map</a><a href="#trends" data-t="navTrends">Trends</a><a href="#waste" data-t="navWaste">Waste</a><a href="#builder" data-t="navBuilder">Chart builder</a><a href="#simulator" data-t="navSim">Digestion simulator</a><a href="#ranking" data-t="navRank">Ranking</a><a href="#sources" data-t="navSrc">Sources</a><button id="lang" lang="he">עברית</button></nav>
+<nav class="scroll" data-ta="navAria" aria-label="Sections"><a href="#atlas" data-t="navMap">Map</a><a href="#trends" data-t="navTrends">Trends</a><a href="#waste" data-t="navWaste">Waste</a><a href="#builder" data-t="navBuilder">Chart builder</a><a href="#simulator" data-t="navSim">Digestion simulator</a><a href="#ranking" data-t="navRank">Ranking</a><a href="#digester" data-t="navDig">Digester design</a><a href="#sources" data-t="navSrc">Sources</a><button id="lang" lang="he">עברית</button></nav>
 
 <section class="band" id="atlas">
  <div class="wrap">
@@ -314,6 +335,33 @@ body:not(.can-dl) .figb{display:none}
  </div>
 </section>
 
+<section class="band" id="digester">
+ <div class="wrap">
+  <h2 data-t="digH">Design a digester</h2>
+  <p data-t="digP">Size an anaerobic digester for one farm or plant.</p>
+  <div class="sim" style="margin-top:18px">
+   <div class="dg" id="dg-in"></div>
+   <div class="res card">
+    <div class="mute small" id="dg-sum"></div>
+    <div class="big" id="dg-big">–</div>
+    <div class="mute" data-t="dgBigLab">MWh of electricity a year, net</div>
+    <div class="out" id="dg-out"></div>
+    <div class="dgw small" id="dg-warn" role="status"></div>
+    <h3 style="margin-top:16px" data-t="dgCmpH">CO₂ from making the same electricity</h3>
+    <div class="rows" id="dg-bars" style="margin-top:10px"></div>
+    <p class="small mute" id="dg-note"></p>
+    <div class="figb"><button class="img" data-fig="dig" data-t="img">Save as PNG</button><button class="img" data-fig="dig" data-fmt="svg" data-t="imgSvg">Save as SVG</button></div>
+    <div class="exp" hidden><button id="xls3" data-t="xls">Export to Excel</button><span class="small mute" id="xlsm3" role="status"></span></div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+   <h3 data-t="dgGlance">The plant at a glance</h3>
+   <div class="dgscroll scroll"><svg id="dsvg" class="dsvg" role="img" data-ta="dgSvgAria" aria-label="Flow diagram of the plant"></svg></div>
+   <p class="small mute" style="margin:0" data-t="dgHint">For screening and early design.</p>
+  </div>
+ </div>
+</section>
+
 <footer class="band deep" id="sources">
  <div class="wrap">
   <h2 data-t="srcH">Sources and method</h2>
@@ -325,6 +373,7 @@ body:not(.can-dl) .figb{display:none}
    <li data-t="src4">Cattle, pig and poultry numbers and production of cereals, meat, milk, sugar cane and palm oil: FAOSTAT via Our World in Data, latest year (2024 for most countries; palm oil 2023). Food-industry residues are estimated from these outputs with typical residue-to-product ratios.</li>
    <li data-t="src5">Methane yields are typical biochemical methane potentials from the literature; methane is taken at 35.8 MJ/Nm³. CHP: 38% electricity, 45% heat of which half is used. Biomethane: 97% methane recovery. Avoided methane uses GWP100 = 28 and 2% digester leakage. Fossil displacement uses each country's grid carbon intensity and 202 g CO₂/kWh for natural gas.</li>
    <li data-t="src6">For scale: the IEA (Outlook for biogas and biomethane, 2020) puts the world's sustainable biogas potential at about 570 Mtoe, roughly 6,600 TWh.</li>
+   <li data-t="src8">Digester design sources.</li>
   </ul>
   <p class="mute small"><span data-t="srcNote">Estimates are technical potentials for screening, not forecasts. Data built</span> <span id="built"></span>.</p>
  </div>
@@ -342,6 +391,29 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 // ---------- Text in both languages ----------
 const T = {
  en: {
+  navDig:'Digester design', digH:'Design a digester', digP:'Size an anaerobic digester for one farm or plant. Enter the herd and how much manure it produces, how digestible the waste is and how well the digester works. The tool returns the tank volume and dimensions, biogas, electricity and heat, and the carbon dioxide saved compared with fossil-fuel electricity.',
+  dgFarm:'Farm and waste', dgType:'Feedstock', dgN:'Herd size, {u}', dgNt:'Waste treated, tonnes a day', dgQ:'Manure discharge, kg per {u1} a day', dgCol:'Share of the manure collected',
+  dgTS:'Total solids (TS), % of fresh mass', dgVS:'Volatile solids (VS), % of TS', dgB0:'Digestibility: methane potential B₀, m³ CH₄ per kg VS',
+  dgBio:'About {p} of the volatile solids break down (0.50 m³ CH₄ per kg VS would be all of them).', dgEff:'Digester efficiency: share of the methane potential reached',
+  dgEffH:'For reference, a stirred tank with {h} days retention and a first-order rate of 0.1 a day reaches about {p}.',
+  dgDig:'Digester', dgDt:'Digester type', dgHrt:'Hydraulic retention time, days', dgHead:'Gas headspace, % of working volume', dgTd:'Digester temperature, °C', dgTf:'Feed temperature, °C', dgCh4:'Methane in the biogas, %',
+  dgUse:'Combined heat and power', dgEl:'Electrical efficiency, %', dgTh:'Heat efficiency, %', dgHrs:'Engine running hours a year', dgPar:'Plant\'s own electricity use, % of output', dgHu:'Spare heat put to use, %',
+  dgCo2:'Carbon dioxide', dgCty:'Grid to compare with', dgAv:'Count methane avoided from open manure storage', dgMcf:'Methane conversion factor of the storage it replaces (MCF), %', dgLeak:'Methane leaking from the plant, %',
+  dgBigLab:'MWh of electricity a year, net', dgSum:'{n} {u} · {dt} · {h} days',
+  dgOV:'digester volume, with headspace', dgOTank:'tanks: number × diameter, height', dgOPlug:'plug-flow channels: number × length × width', dgOLag:'covered lagoon: length × width',
+  dgTankD:'{n} × Ø {d} m, {h} m high', dgPlugD:'{n} × {l} × {w} m, {h} m deep', dgLagD:'{l} × {w} m, {h} m deep',
+  dgOGas:'biogas a day', dgOKw:'engine size, electric', dgOHeat:'spare heat a year, after warming the digester', dgOOlr:'organic loading rate', dgOCo2:'CO₂-equivalent avoided a year', dgOPer:'electricity per {u1} a year',
+  dgOlrHi:'Loading is high for this digester type (usually {a}–{b} kg VS/m³ a day): lengthen the retention time or dilute the feed.', dgOlrLo:'Loading is low for this type (usually {a}–{b} kg VS/m³ a day): a smaller digester would do.', dgOlrOk:'Loading is in the usual range for this type ({a}–{b} kg VS/m³ a day).',
+  dgDil:'The feed is diluted with {w} m³ of water a day to reach {ts}% solids, as this digester type needs.', dgHeatNeg:'The engine\'s heat does not cover warming the digester ({d} MWh a year): add a boiler or insulate.', dgHeatD:'Warming the digester takes {d} MWh of the engine\'s heat a year.', dgNoCi:'There is no carbon-intensity figure for this grid.',
+  dgCmpH:'CO₂ from making the same electricity', dgCoal:'Coal power plant', dgOil:'Oil power plant', dgGas:'Natural gas, combined cycle', dgGrid:'{c} grid ({y})', dgBioR:'This biogas plant (leaks only)',
+  dgCmpNote:'Tonnes of CO₂ a year for {e} MWh of net electricity. Fossil plants are typical direct emissions (coal 1,000, oil 780, gas 400 g CO₂/kWh); the grid uses Our World in Data carbon intensity.',
+  dgBreak:'Avoided each year: {g} t from grid electricity, {h} t from heat replacing a gas boiler and {m} t of manure methane, less {l} t of leaked methane.',
+  dgGlance:'The plant at a glance', dgSvgAria:'Flow diagram of the plant from farm to digester to engine', dgFarmB:'Farm', dgSrcB:'Waste source', dgFeed:'Feed', dgDigB:'Digester', dgGasB:'Biogas', dgChp:'CHP engine', dgElB:'Electricity', dgHeatB:'Heat', dgDigest:'Digestate',
+  dgHint:'For screening and early design, not a detailed engineering study. Assumes feed at 1,000 kg/m³, methane at 35.8 MJ/m³, 4.19 kJ/kg·K to warm the feed plus 25% for tank losses, and a 90% efficient gas boiler for displaced heat.',
+  dgRFresh:'Fresh waste collected', dgRVs:'Volatile solids fed', dgRWater:'Dilution water', dgRWork:'Working volume', dgRCh4:'Methane a day', dgREg:'Methane energy a year', dgRElG:'Electricity a year, gross', dgRHeat:'Engine heat a year', dgRHd:'Heat to warm the digester a year',
+  dgRtGrid:'Avoided: grid electricity', dgRtHeat:'Avoided: heat replacing a gas boiler', dgRtMan:'Avoided: methane from manure storage', dgRtLeak:'Methane leaking from the plant', dgRSrc:'Electricity from', dgRFac:'Emission factor, g CO₂/kWh',
+  dgSh1:'Design inputs', dgSh2:'Results', dgSh3:'CO2 comparison', dgFile:'digester',
+  src8:'Digester design: manure amounts and solids follow ASABE D384.2; methane potentials (B₀) and the methane conversion factors of manure storage follow the IPCC 2019 Refinement (Vol. 4, Ch. 10). Methane is 0.67 kg/m³ with GWP100 = 28. Tanks are sized at up to 3,000 m³ each with height half the diameter, plug-flow channels at 1,500 m³ and 4 m deep, lagoons 5 m deep.',
   brand:'Bioenergy atlas', h1a:'Organic waste could supply ', h1b:" of the world's primary energy through anaerobic digestion", about:'about {v}',
   lead:'Energy use, wealth, carbon dioxide and rubbish all rise together. This atlas tracks them for 217 countries since 1990 and estimates how much biogas each country could make from what it already throws away.',
   loading:'Loading data…', loadingKB:'Loading data… {n} KB', loadErr:'Could not load the data: ',
@@ -407,6 +479,29 @@ const T = {
   fileBase:'bioenergy-atlas', srcExtra:'Estimates are technical potentials for screening, not forecasts.',
  },
  he: {
+  navDig:'תכנון מעכל', digH:'תכנון מעכל', digP:'חישוב גודל של מעכל אנאירובי לחווה או למפעל אחד. מזינים את גודל העדר וכמות הזבל, את מידת הפריקות של הפסולת ואת נצילות המעכל, ומקבלים את נפח המיכל ומידותיו, ביוגז, חשמל וחום, ואת הפחמן הדו-חמצני שנחסך לעומת חשמל מדלק מאובנים.',
+  dgFarm:'החווה והפסולת', dgType:'סוג הפסולת', dgN:'גודל העדר, {u}', dgNt:'כמות פסולת, טונות ליום', dgQ:'כמות זבל, ק״ג ל{u1} ליום', dgCol:'שיעור הזבל שנאסף',
+  dgTS:'מוצקים כוללים (TS), % מהמסה הטרייה', dgVS:'מוצקים נדיפים (VS), % מה-TS', dgB0:'פריקות: פוטנציאל מתאן B₀, מ״ק CH₄ לק״ג VS',
+  dgBio:'כ-{p} מהמוצקים הנדיפים מתפרקים (0.50 מ״ק CH₄ לק״ג VS הוא פירוק מלא).', dgEff:'נצילות המעכל: החלק מפוטנציאל המתאן שמושג',
+  dgEffH:'לשם השוואה, מיכל מעורבב עם זמן שהייה של {h} ימים וקצב פירוק מסדר ראשון של 0.1 ליום מגיע לכ-{p}.',
+  dgDig:'המעכל', dgDt:'סוג המעכל', dgHrt:'זמן שהייה הידראולי, ימים', dgHead:'מרחב גז, % מנפח העבודה', dgTd:'טמפרטורת המעכל, °C', dgTf:'טמפרטורת ההזנה, °C', dgCh4:'ריכוז מתאן בביוגז, %',
+  dgUse:'ייצור משולב של חשמל וחום', dgEl:'נצילות חשמלית, %', dgTh:'נצילות תרמית, %', dgHrs:'שעות פעולה של המנוע בשנה', dgPar:'צריכת חשמל עצמית, % מהייצור', dgHu:'ניצול עודפי החום, %',
+  dgCo2:'פחמן דו-חמצני', dgCty:'רשת החשמל להשוואה', dgAv:'לכלול מתאן שנחסך מאחסון זבל פתוח', dgMcf:'מקדם המרה למתאן של האחסון שמוחלף (MCF), %', dgLeak:'דליפת מתאן מהמתקן, %',
+  dgBigLab:'MWh חשמל בשנה, נטו', dgSum:'{n} {u} · {dt} · {h} ימים',
+  dgOV:'נפח המעכל, כולל מרחב הגז', dgOTank:'מיכלים: מספר × קוטר, גובה', dgOPlug:'תעלות זרימת בוכנה: מספר × אורך × רוחב', dgOLag:'לגונה מכוסה: אורך × רוחב',
+  dgTankD:'{n} × Ø {d} מ׳, גובה {h} מ׳', dgPlugD:'{n} × {l} × {w} מ׳, עומק {h} מ׳', dgLagD:'{l} × {w} מ׳, עומק {h} מ׳',
+  dgOGas:'ביוגז ביום', dgOKw:'הספק המנוע, חשמלי', dgOHeat:'עודף חום בשנה, אחרי חימום המעכל', dgOOlr:'עומס אורגני', dgOCo2:'CO₂ שווה ערך שנחסך בשנה', dgOPer:'חשמל ל{u1} בשנה',
+  dgOlrHi:'העומס גבוה לסוג מעכל זה (בדרך כלל {a}–{b} ק״ג VS למ״ק ליום): כדאי להאריך את זמן השהייה או לדלל את ההזנה.', dgOlrLo:'העומס נמוך לסוג זה (בדרך כלל {a}–{b} ק״ג VS למ״ק ליום): מעכל קטן יותר יספיק.', dgOlrOk:'העומס בטווח המקובל לסוג זה ({a}–{b} ק״ג VS למ״ק ליום).',
+  dgDil:'ההזנה מדוללת ב-{w} מ״ק מים ביום כדי להגיע ל-{ts}% מוצקים, כנדרש בסוג מעכל זה.', dgHeatNeg:'חום המנוע לא מספיק לחימום המעכל ({d} MWh בשנה): צריך דוד נוסף או בידוד.', dgHeatD:'חימום המעכל צורך {d} MWh מחום המנוע בשנה.', dgNoCi:'אין נתון עוצמת פחמן לרשת זו.',
+  dgCmpH:'CO₂ מייצור אותה כמות חשמל', dgCoal:'תחנת כוח פחמית', dgOil:'תחנת כוח על מזוט', dgGas:'גז טבעי, מחזור משולב', dgGrid:'רשת החשמל של {c} ({y})', dgBioR:'מתקן הביוגז הזה (דליפות בלבד)',
+  dgCmpNote:'טונות CO₂ בשנה עבור {e} MWh חשמל נטו. תחנות דלק מאובנים לפי פליטות ישירות טיפוסיות (פחם 1,000, מזוט 780, גז 400 גרם CO₂ לקוט״ש); הרשת לפי עוצמת הפחמן של Our World in Data.',
+  dgBreak:'נחסך בכל שנה: {g} ט׳ מחשמל הרשת, {h} ט׳ מחום שמחליף דוד גז ו-{m} ט׳ של מתאן מזבל, פחות {l} ט׳ של מתאן שדלף.',
+  dgGlance:'המתקן במבט אחד', dgSvgAria:'תרשים זרימה של המתקן מהחווה למעכל ולמנוע', dgFarmB:'חווה', dgSrcB:'מקור הפסולת', dgFeed:'הזנה', dgDigB:'מעכל', dgGasB:'ביוגז', dgChp:'מנוע CHP', dgElB:'חשמל', dgHeatB:'חום', dgDigest:'תוסס (דיגסטט)',
+  dgHint:'לבחינה ולתכנון ראשוני, לא תכנון הנדסי מפורט. הנחות: צפיפות הזנה 1,000 ק״ג למ״ק, מתאן ב-35.8 MJ למ״ק, 4.19 kJ לק״ג·K לחימום ההזנה ועוד 25% לאיבודי חום מהמיכל, ודוד גז בנצילות 90% לחום שמוחלף.',
+  dgRFresh:'פסולת טרייה שנאספת', dgRVs:'מוצקים נדיפים בהזנה', dgRWater:'מי דילול', dgRWork:'נפח עבודה', dgRCh4:'מתאן ביום', dgREg:'אנרגיית מתאן בשנה', dgRElG:'חשמל בשנה, ברוטו', dgRHeat:'חום מהמנוע בשנה', dgRHd:'חום לחימום המעכל בשנה',
+  dgRtGrid:'נחסך: חשמל מהרשת', dgRtHeat:'נחסך: חום במקום דוד גז', dgRtMan:'נחסך: מתאן מאחסון זבל', dgRtLeak:'מתאן שדולף מהמתקן', dgRSrc:'מקור החשמל', dgRFac:'מקדם פליטה, גרם CO₂ לקוט״ש',
+  dgSh1:'נתוני תכנון', dgSh2:'תוצאות', dgSh3:'השוואת CO2', dgFile:'meakel',
+  src8:'תכנון מעכל: כמויות הזבל והמוצקים לפי ASABE D384.2; פוטנציאל המתאן (B₀) ומקדמי ההמרה למתאן של אחסון זבל לפי IPCC 2019 Refinement (כרך 4, פרק 10). מתאן 0.67 ק״ג למ״ק, GWP100 = 28. מיכלים עד 3,000 מ״ק כל אחד בגובה של חצי הקוטר, תעלות זרימת בוכנה עד 1,500 מ״ק בעומק 4 מ׳, לגונות בעומק 5 מ׳.',
   brand:'אטלס ביואנרגיה', h1a:'פסולת אורגנית יכולה לספק ', h1b:' מהאנרגיה הראשונית בעולם באמצעות עיכול אנאירובי', about:'כ-{v}',
   lead:'צריכת האנרגיה, העושר, פליטות הפחמן הדו-חמצני והפסולת עולים יחד. האטלס עוקב אחריהם ב-217 מדינות מאז 1990 ומעריך כמה ביוגז כל מדינה יכולה להפיק ממה שהיא כבר זורקת.',
   loading:'טוען נתונים…', loadingKB:'טוען נתונים… {n} KB', loadErr:'לא ניתן לטעון את הנתונים: ',
@@ -837,7 +932,7 @@ function fillScopes(){
   $('metric').value = S.metric; $('scope').value = S.scope; $('sscope').value = S.scope;
 }
 function setLang(l){
-  S.lang = l; applyStatic(); fillScopes(); fillBuilder(); if (playT) togglePlay(); renderFS(); renderKPIs(); renderHero(); renderAll(); save();
+  S.lang = l; applyStatic(); fillScopes(); fillBuilder(); if (playT) togglePlay(); renderFS(); dgInputs(); dgUpdate(); renderKPIs(); renderHero(); renderAll(); save();
 }
 
 function boot(data, saved){
@@ -851,7 +946,7 @@ function boot(data, saved){
   $('year').value = S.year; $('path').value = S.path;
   $('u-tot').setAttribute('aria-pressed', S.units==='tot'); $('u-pc').setAttribute('aria-pressed', S.units==='pc');
   $('k-twh').setAttribute('aria-pressed', S.rank==='twh'); $('k-share').setAttribute('aria-pressed', S.rank==='sh');
-  fillBuilder(); initBuilder();
+  fillBuilder(); initBuilder(); initDig();
   renderFS(); presetBtns(); renderKPIs(); renderHero(); renderAll();
   $('load')?.remove();
   $('lang').onclick = () => setLang(he() ? 'en' : 'he');
@@ -1271,7 +1366,7 @@ function buildWorkbook(X){
   const rRows = [[t('thRegion'), t('hPop'), t('hEn'), t('hPotT'), t('hShE'), t('hAv'), ...Object.values(GR).map(g => L(g)+' (TWh)')],
     ...[['W', C], ...Object.keys(REG).map(k => [k, C.filter(c=>c.r===k)])].map(([k, cs]) => { const im = impacts(cs);
       return [k==='W' ? t('world') : L(REG[k]), cs.reduce((s,c)=>s+popNow(c),0), r3(im.en), r3(im.twh), r3(im.en ? im.twh/im.en*100 : null), r3(im.ghg), ...Object.keys(GR).map(g => r3(twhOf(FS.filter(f=>f.g===g).reduce((a,f)=>a+im.by[f.k],0))))]; })];
-  const src = [[t('srcH')], ...['src1','src7','src2','src3','src4','src5','src6','srcExtra'].map(k => [t(k)]), [t('srcNote') + ' ' + D.built]];
+  const src = [[t('srcH')], ...['src1','src7','src2','src3','src4','src5','src6','src8','srcExtra'].map(k => [t(k)]), [t('srcNote') + ' ' + D.built]];
   const wb = X.utils.book_new();
   const add = (rows, nm, widths) => { const ws = X.utils.aoa_to_sheet(rows); ws['!cols'] = widths.map(w => ({wch:w})); if (rows[0].length > 1) ws['!autofilter'] = {ref: X.utils.encode_range({s:{r:0,c:0}, e:{r:rows.length-1, c:rows[0].length-1}})}; X.utils.book_append_sheet(wb, ws, nm); };
   add(sum, t('shSum'), [42, 28, 14]);
@@ -1282,6 +1377,188 @@ function buildWorkbook(X){
   if (he()) wb.Workbook = {Views:[{RTL:true}]};
   const slug = S.scope === 'W' ? 'world' : S.scope.toLowerCase();
   return {wb, filename:`${t('fileBase')}-${slug}-${today}.xlsx`};
+}
+// ---------- Digester design ----------
+// Per-animal manure as excreted (ASABE D384.2), solids and methane potential B0 (IPCC 2019, Vol. 4 Ch. 10); mcf = storage it replaces
+const DF = {
+  dairy:{n:'Dairy cows', n_he:'פרות חלב', u:'cows', u_he:'פרות', u1:'cow', u1_he:'פרה', N:500, q:68, col:90, ts:12.5, vs:84, b0:0.24, mcf:17},
+  beef:{n:'Beef cattle in a feedlot', n_he:'בקר לבשר בפטמה', u:'head', u_he:'ראשים', u1:'head', u1_he:'ראש', N:1000, q:30, col:80, ts:13, vs:85, b0:0.25, mcf:17},
+  pigs:{n:'Pigs, grow-finish', n_he:'חזירים בפיטום', u:'pigs', u_he:'חזירים', u1:'pig', u1_he:'חזיר', N:5000, q:4.6, col:100, ts:11, vs:83, b0:0.45, mcf:17},
+  layers:{n:'Laying hens', n_he:'תרנגולות מטילות', u:'birds', u_he:'עופות', u1:'bird', u1_he:'עוף', N:100000, q:0.09, col:100, ts:25, vs:73, b0:0.39, mcf:2},
+  broil:{n:'Broilers, manure with litter', n_he:'פטמים, זבל עם מצע', u:'birds', u_he:'עופות', u1:'bird', u1_he:'עוף', N:100000, q:0.05, col:100, ts:75, vs:75, b0:0.25, mcf:1.5},
+  sheep:{n:'Sheep and goats', n_he:'כבשים ועזים', u:'head', u_he:'ראשים', u1:'head', u1_he:'ראש', N:1000, q:1.8, col:50, ts:27, vs:85, b0:0.19, mcf:1},
+  food:{n:'Food waste', n_he:'פסולת מזון', u:'t a day', u_he:'ט׳ ליום', u1:'tonne', u1_he:'טונה', N:20, q:1000, fixQ:1, col:100, ts:25, vs:90, b0:0.42, mcf:0},
+};
+// digester types: retention time, temperature, efficiency, solids of the feed, usual organic loading (kg VS/m³/day), heated
+const DT = {
+  cstr:{n:'Stirred tank, mesophilic (37 °C)', n_he:'מיכל מעורבב, מזופילי (37°C)', hrt:25, td:37, eff:80, ts:10, olr:[1,4], heat:1},
+  thermo:{n:'Stirred tank, thermophilic (52 °C)', n_he:'מיכל מעורבב, תרמופילי (52°C)', hrt:15, td:52, eff:85, ts:10, olr:[2,6], heat:1},
+  plug:{n:'Plug flow (37 °C)', n_he:'זרימת בוכנה (37°C)', hrt:25, td:37, eff:75, ts:13, olr:[1,4], heat:1},
+  lagoon:{n:'Covered lagoon, unheated', n_he:'לגונה מכוסה, ללא חימום', hrt:45, td:null, eff:60, ts:3, olr:[0.1,0.5], heat:0},
+};
+const DGDEF = {f:'dairy', n:500, q:68, col:90, ts:12.5, vs:84, b0:0.24, eff:80, dt:'cstr', hrt:25, td:37, tf:18, head:15, ch4:60, el:38, th:45, hrs:8000, par:8, hu:50, cty:'ISR', av:true, mcf:17, leak:2};
+const DGFOS = [['dgCoal', 1000], ['dgOil', 780], ['dgGas', 400]]; // g CO2 per kWh, direct emissions of typical plants
+const dgN = v => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 100 ? d3.format(',.0f')(v) : d3.format(',.3~r')(v);
+function dgGeo(dt, V){
+  if (dt === 'lagoon'){ const h = 5, s = Math.sqrt(V/h); return {kind:'lag', n:1, l:s, w:s, h}; }
+  if (dt === 'plug'){ const n = Math.max(1, Math.ceil(V/1500)), v = V/n, h = 4, w = Math.sqrt(v/(h*5)); return {kind:'plug', n, l:5*w, w, h}; }
+  const n = Math.max(1, Math.ceil(V/3000)), v = V/n; let D = Math.cbrt(4*v/(Math.PI*.5)), H = .5*D;
+  if (H > 10 || H < 3){ H = Math.min(10, Math.max(3, H)); D = Math.sqrt(4*v/(Math.PI*H)); }
+  return {kind:'tank', n, d:D, h:H};
+}
+function dgCalc(d){
+  const F = DF[d.f], T_ = DT[d.dt];
+  const M = d.n * (F.fixQ ? 1000 : d.q) * d.col/100;            // fresh feed, kg a day
+  const TS = M*d.ts/100, VS = TS*d.vs/100;                       // kg a day
+  const W = d.ts > T_.ts ? TS/(T_.ts/100) - M : 0;              // dilution water, kg a day
+  const vin = (M + W)/1000, vw = vin*d.hrt, vt = vw*(1 + d.head/100); // m³ a day, m³, m³
+  const olr = vw ? VS/vw : null;
+  const ch4 = VS*d.b0*d.eff/100, gas = ch4/(d.ch4/100);          // m³ a day
+  const eg = ch4*365*35.8/3.6/1000;                              // MWh of methane a year
+  const elG = eg*d.el/100, kwe = d.hrs ? elG*1000/d.hrs : 0, elN = elG*(1 - d.par/100);
+  const heat = eg*d.th/100, td = T_.heat ? d.td : d.tf;
+  const hd = T_.heat ? (M + W)*4.186*Math.max(0, td - d.tf)/3600*1.25*365/1000 : 0; // MWh a year, +25% tank losses
+  const spare = Math.max(0, heat - hd), hUsed = spare*d.hu/100;
+  const c = C.find(c => c.id === d.cty), ci = c?.x?.ci ?? null;
+  const tGrid = ci != null ? elN*ci/1000 : 0, tHeat = hUsed*0.202/0.9;
+  const tMan = d.av ? VS*365*d.b0*d.mcf/100*0.67/1000*28 : 0;
+  const tLeak = ch4*365*d.leak/100*0.67/1000*28;
+  return {F, T_, M, TS, VS, W, vin, vw, vt, olr, ch4, gas, eg, elG, kwe, elN, heat, hd, spare, hUsed, c, ci, tGrid, tHeat, tMan, tLeak,
+    tot: tGrid + tHeat + tMan - tLeak, geo: dgGeo(d.dt, vt), effK: 0.1*d.hrt/(1 + 0.1*d.hrt)*100};
+}
+const dgU = (F, one) => L(F, one ? 'u1' : 'u');
+function dgInputs(){
+  const d = S.d, F = DF[d.f], heated = DT[d.dt].heat, lc = he() ? 'he' : 'en';
+  const num = (k, lab, o={}) => `<label class="f${o.wide?' wide':''}">${lab}<input type="number" id="dg-${k}" value="${d[k]}" min="${o.min ?? 0}"${o.max != null ? ` max="${o.max}"` : ''} step="${o.step ?? 'any'}"${o.dis ? ' disabled' : ''}></label>`;
+  const rng = (k, lab, min, max) => `<label class="f wide"><span>${lab} <b id="dgv-${k}">${d[k]}%</b></span><input type="range" id="dg-${k}" min="${min}" max="${max}" step="1" value="${d[k]}"></label>`;
+  const sel = (k, lab, opts) => `<label class="f wide">${lab}<select id="dg-${k}">${opts.map(([v, n]) => `<option value="${esc(v)}"${v === d[k] ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+  const ctys = C.filter(c => c.x?.ci != null).map(c => [c.id, cn(c)]).sort((a, b) => a[1].localeCompare(b[1], lc));
+  $('dg-in').innerHTML = `
+   <div class="dgc"><h3>${t('dgFarm')}</h3><div class="dgg">
+    ${sel('f', t('dgType'), Object.entries(DF).map(([k, v]) => [k, L(v)]))}
+    ${num('n', F.fixQ ? t('dgNt') : t('dgN', {u: dgU(F)}), {step: 1})}
+    ${num('q', t('dgQ', {u1: dgU(F, 1)}), {dis: F.fixQ})}
+    ${rng('col', t('dgCol'), 0, 100)}
+    ${num('ts', t('dgTS'), {max: 100})}
+    ${num('vs', t('dgVS'), {max: 100})}
+    ${num('b0', t('dgB0'), {max: 0.7, step: 0.01, wide: 1})}
+   </div><p class="dgh" id="dg-bioh"></p>
+    <div class="dgg" style="margin-top:8px">${rng('eff', t('dgEff'), 20, 100)}</div><p class="dgh" id="dg-effh"></p></div>
+   <div class="dgc"><h3>${t('dgDig')}</h3><div class="dgg">
+    ${sel('dt', t('dgDt'), Object.entries(DT).map(([k, v]) => [k, L(v)]))}
+    ${num('hrt', t('dgHrt'), {min: 1, step: 1})}
+    ${num('head', t('dgHead'), {max: 100})}
+    ${num('td', t('dgTd'), {dis: !heated})}
+    ${num('tf', t('dgTf'))}
+    ${num('ch4', t('dgCh4'), {min: 30, max: 80})}
+   </div></div>
+   <div class="dgc"><h3>${t('dgUse')}</h3><div class="dgg">
+    ${num('el', t('dgEl'), {max: 50})}
+    ${num('th', t('dgTh'), {max: 70})}
+    ${num('hrs', t('dgHrs'), {max: 8760, step: 100})}
+    ${num('par', t('dgPar'), {max: 50})}
+    ${num('hu', t('dgHu'), {max: 100})}
+   </div></div>
+   <div class="dgc"><h3>${t('dgCo2')}</h3><div class="dgg">
+    ${sel('cty', t('dgCty'), ctys)}
+    <label class="chk wide"><input type="checkbox" id="dg-av"${d.av ? ' checked' : ''}>${t('dgAv')}</label>
+    ${num('mcf', t('dgMcf'), {max: 100, dis: !d.av})}
+    ${num('leak', t('dgLeak'), {max: 20})}
+   </div></div>`;
+}
+function dgUpdate(){
+  const d = S.d, r = dgCalc(d), F = r.F, T_ = r.T_, bd = v => `<bdi>${esc(v)}</bdi>`;
+  $('dg-bioh').textContent = t('dgBio', {p: pct(d.b0/0.5*100)});
+  $('dg-effh').textContent = t('dgEffH', {h: d.hrt, p: pct(r.effK)});
+  $('dg-sum').textContent = t('dgSum', {n: dgN(d.n), u: dgU(F), dt: L(T_), h: d.hrt});
+  $('dg-big').textContent = dgN(r.elN);
+  const g = r.geo, f1 = v => d3.format(',.1f')(v);
+  const dims = g.kind === 'tank' ? t('dgTankD', {n: g.n, d: f1(g.d), h: f1(g.h)}) : g.kind === 'plug' ? t('dgPlugD', {n: g.n, l: f1(g.l), w: f1(g.w), h: f1(g.h)}) : t('dgLagD', {l: f1(g.l), w: f1(g.w), h: f1(g.h)});
+  r.dims = dims;
+  $('dg-out').innerHTML = [
+    [dgN(r.vt) + ' m³', t('dgOV')],
+    [dims, t(g.kind === 'tank' ? 'dgOTank' : g.kind === 'plug' ? 'dgOPlug' : 'dgOLag')],
+    [dgN(r.gas) + ' m³', t('dgOGas')],
+    [dgN(r.kwe) + ' kW', t('dgOKw')],
+    [dgN(r.spare) + ' MWh', t('dgOHeat')],
+    [dgN(r.olr) + ' kg VS/m³·d', t('dgOOlr')],
+    [dgN(r.tot) + ' t', t('dgOCo2')],
+    [dgN(d.n ? r.elN*1000/d.n : null) + ' kWh', t('dgOPer', {u1: dgU(F, 1)})],
+  ].map(o => `<div><b><span class="num">${esc(o[0])}</span></b><span>${o[1]}</span></div>`).join('');
+  const [a, b] = T_.olr, w = [];
+  w.push(r.olr > b ? ['w', t('dgOlrHi', {a, b})] : r.olr < a ? ['w', t('dgOlrLo', {a, b})] : ['', t('dgOlrOk', {a, b})]);
+  if (r.W > 0) w.push(['', t('dgDil', {w: bd(dgN(r.W/1000)), ts: T_.ts})]);
+  if (T_.heat) w.push(r.heat < r.hd ? ['w', t('dgHeatNeg', {d: bd(dgN(r.hd))})] : ['', t('dgHeatD', {d: bd(dgN(r.hd))})]);
+  if (r.ci == null) w.push(['w', t('dgNoCi')]);
+  $('dg-warn').innerHTML = w.map(([c, s]) => `<p class="${c}">${c ? '⚠ ' : '✓ '}${s}</p>`).join('');
+  const rows = [...DGFOS.map(([k, f]) => [t(k), r.elN*f/1000, 'fos']),
+    ...(r.ci != null ? [[t('dgGrid', {c: cn(r.c), y: r.c.x.ciY}), r.elN*r.ci/1000, '']] : []),
+    [t('dgBioR'), r.tLeak, 'bio']];
+  const mx = Math.max(...rows.map(x => x[1]), 1e-9);
+  $('dg-bars').innerHTML = rows.map(([n, v, c]) => `<div class="row ${c}"><span class="nm">${esc(n)}</span><div class="tr"><i style="width:${v/mx*100}%"></i></div><span class="n">${esc(dgN(v))} t</span></div>`).join('');
+  $('dg-note').innerHTML = t('dgCmpNote', {e: bd(dgN(r.elN))}) + ' ' + t('dgBreak', {g: bd(dgN(r.tGrid)), h: bd(dgN(r.tHeat)), m: bd(dgN(r.tMan)), l: bd(dgN(r.tLeak))});
+  dgDraw(r);
+  return r;
+}
+function dgDraw(r){
+  const W = 760, H = 270, rt = he(), X = x => rt ? W - x : x, p = [];
+  const tx = (x, y, s, o={}) => p.push(`<text x="${X(x)}" y="${y}" text-anchor="${o.a || 'middle'}" direction="${rt ? 'rtl' : 'ltr'}"${o.m ? ' class="m"' : ''}${o.b ? ' font-weight="700"' : ''}>${esc(s)}</text>`);
+  const box = (x, y, w, h) => p.push(`<rect class="bx" x="${rt ? W - x - w : x}" y="${y}" width="${w}" height="${h}" rx="10"/>`);
+  const arr = (x1, y1, x2, y2) => { const a1 = X(x1), a2 = X(x2), dx = a2 - a1, dy = y2 - y1, l = Math.hypot(dx, dy), ux = dx/l, uy = dy/l, bx = a2 - ux*10, by = y2 - uy*10;
+    p.push(`<line class="ln" x1="${a1}" y1="${y1}" x2="${bx}" y2="${by}"/><polygon class="ah" points="${a2},${y2} ${bx - uy*6},${by + ux*6} ${bx + uy*6},${by - ux*6}"/>`); };
+  const d = S.d, F = r.F, g = r.geo, pts = a => a.map(([x, y]) => `${X(x)},${y}`).join(' ');
+  box(10, 120, 140, 64); tx(80, 146, t(F.fixQ ? 'dgSrcB' : 'dgFarmB'), {b: 1}); tx(80, 168, `${dgN(d.n)} ${dgU(F)}`, {m: 1});
+  arr(150, 152, 252, 152); tx(201, 120, t('dgFeed'), {m: 1}); tx(201, 140, `${dgN(r.vin)} m³/d`);
+  // the digester: shape follows the type
+  if (g.kind === 'tank'){ p.push(`<path class="gas" d="M${X(262)},112 Q${X(325)},50 ${X(388)},112 Z"/><rect class="liq" x="${rt ? W - 388 : 262}" y="112" width="126" height="84"/>`); }
+  else if (g.kind === 'plug'){ p.push(`<path class="gas" d="M${X(250)},132 Q${X(325)},100 ${X(400)},132 Z"/><rect class="liq" x="${rt ? W - 400 : 250}" y="132" width="150" height="64"/>`); }
+  else { p.push(`<path class="gas" d="M${X(250)},132 Q${X(325)},104 ${X(400)},132 Z"/><polygon class="liq" points="${pts([[250,132],[400,132],[372,196],[278,196]])}"/>`); }
+  tx(325, 24, t('dgDigB'), {b: 1}); tx(325, 44, r.dims, {m: 1});
+  if (g.n > 1) tx(325, 166, `× ${g.n}`, {b: 1});
+  arr(325, 198, 325, 246); tx(337, 238, `${t('dgDigest')} · ${dgN(r.vin - r.gas*1.15/1000)} m³/d`, {a: 'start', m: 1});
+  arr(392, 132, 492, 132); tx(442, 100, t('dgGasB'), {m: 1}); tx(442, 120, `${dgN(r.gas)} m³/d`);
+  box(497, 100, 128, 64); tx(561, 126, t('dgChp'), {b: 1}); tx(561, 148, `${dgN(r.kwe)} kW`, {m: 1});
+  arr(625, 118, 752, 118); tx(688, 86, t('dgElB'), {m: 1}); tx(688, 106, `${dgN(r.elN)} MWh/y`);
+  arr(625, 150, 752, 150); tx(688, 174, t('dgHeatB'), {m: 1}); tx(688, 194, `${dgN(r.heat)} MWh/y`);
+  const sv = $('dsvg'); sv.setAttribute('viewBox', `0 0 ${W} ${H}`); sv.innerHTML = p.join('');
+}
+function dgSet(k){
+  const d = S.d;
+  if (k === 'f'){ const F = DF[d.f]; Object.assign(d, {n: F.N, q: F.q, col: F.col, ts: F.ts, vs: F.vs, b0: F.b0, mcf: F.mcf}); }
+  if (k === 'dt'){ const T_ = DT[d.dt]; d.hrt = T_.hrt; d.eff = T_.eff; if (T_.td) d.td = T_.td; }
+}
+function initDig(){
+  S.d = {...DGDEF, ...(S.d || {})}; if (!DF[S.d.f]) S.d.f = 'dairy'; if (!DT[S.d.dt]) S.d.dt = 'cstr';
+  dgInputs(); dgUpdate();
+  $('dg-in').addEventListener('input', e => { const el = e.target, k = el.id?.startsWith('dg-') ? el.id.slice(3) : null; if (!k || !(k in S.d)) return;
+    if (el.type === 'checkbox'){ S.d[k] = el.checked; dgInputs(); }
+    else if (el.tagName === 'SELECT'){ S.d[k] = el.value; if (k === 'f' || k === 'dt'){ dgSet(k); dgInputs(); } }
+    else { const v = parseFloat(el.value); if (!isFinite(v) || v < 0) return; S.d[k] = v; if (el.type === 'range') $('dgv-' + k).textContent = v + '%'; }
+    dgUpdate(); save(); });
+}
+function buildDigBook(X){
+  const d = S.d, r = dgCalc(d), F = r.F, T_ = r.T_, lab = id => { const el = $('dg-' + id)?.closest('label'); return el ? el.firstChild.textContent.trim() || el.textContent.trim() : id; };
+  r.dims = $('dg-out').children[1]?.querySelector('b')?.textContent || '';
+  const inRows = [[t('hItem'), t('hValue')],
+    [t('dgType'), L(F)], [lab('n'), d.n], [lab('q'), F.fixQ ? 1000 : d.q], [t('dgCol') + ' (%)', d.col], [t('dgTS'), d.ts], [t('dgVS'), d.vs], [t('dgB0'), d.b0], [t('dgEff') + ' (%)', d.eff], [],
+    [t('dgDt'), L(T_)], [t('dgHrt'), d.hrt], [t('dgHead'), d.head], [t('dgTd'), T_.heat ? d.td : d.tf], [t('dgTf'), d.tf], [t('dgCh4'), d.ch4], [],
+    [t('dgEl'), d.el], [t('dgTh'), d.th], [t('dgHrs'), d.hrs], [t('dgPar'), d.par], [t('dgHu'), d.hu], [],
+    [t('dgCty'), r.c ? cn(r.c) : ''], [t('dgAv'), d.av ? t('yes') : t('no')], [t('dgMcf'), d.mcf], [t('dgLeak'), d.leak], [t('exported'), todayStr()]];
+  const outRows = [[t('hItem'), t('hValue'), t('hUnit')],
+    [t('dgRFresh'), r3(r.M/1000), 't/d'], [t('dgRVs'), r3(r.VS), 'kg/d'], [t('dgRWater'), r3(r.W/1000), 'm³/d'], [t('dgFeed'), r3(r.vin), 'm³/d'], [],
+    [t('dgRWork'), r3(r.vw), 'm³'], [t('dgOV'), r3(r.vt), 'm³'], [t(r.geo.kind === 'tank' ? 'dgOTank' : r.geo.kind === 'plug' ? 'dgOPlug' : 'dgOLag'), r.dims, ''], [t('dgOOlr'), r3(r.olr), 'kg VS/m³·d'], [],
+    [t('dgOGas'), r3(r.gas), 'm³/d'], [t('dgRCh4'), r3(r.ch4), 'm³/d'], [t('dgREg'), r3(r.eg), 'MWh/y'], [],
+    [t('dgOKw'), r3(r.kwe), 'kW'], [t('dgRElG'), r3(r.elG), 'MWh/y'], [t('dgBigLab'), r3(r.elN), 'MWh/y'], [t('dgRHeat'), r3(r.heat), 'MWh/y'], [t('dgRHd'), r3(r.hd), 'MWh/y'], [t('dgOHeat'), r3(r.spare), 'MWh/y'], [],
+    [t('dgRtGrid'), r3(r.tGrid), 't CO₂/y'], [t('dgRtHeat'), r3(r.tHeat), 't CO₂/y'], [t('dgRtMan'), r3(r.tMan), 't CO₂e/y'], [t('dgRtLeak'), r3(-r.tLeak), 't CO₂e/y'], [t('dgOCo2'), r3(r.tot), 't CO₂e/y']];
+  const cmpRows = [[t('dgRSrc'), t('dgRFac'), t('dgCmpH') + ' (t/y)'],
+    ...DGFOS.map(([k, f]) => [t(k), f, r3(r.elN*f/1000)]),
+    ...(r.ci != null ? [[t('dgGrid', {c: cn(r.c), y: r.c.x.ciY}), r3(r.ci), r3(r.elN*r.ci/1000)]] : []),
+    [t('dgBioR'), r3(r.elN ? r.tLeak*1e3/r.elN : null), r3(r.tLeak)]];
+  const wb = X.utils.book_new(), add = (rows, nm, widths) => { const ws = X.utils.aoa_to_sheet(rows); ws['!cols'] = widths.map(w => ({wch: w})); X.utils.book_append_sheet(wb, ws, nm); };
+  add(inRows, t('dgSh1'), [58, 30]); add(outRows, t('dgSh2'), [52, 24, 14]); add(cmpRows, t('dgSh3'), [40, 22, 28]);
+  add([[t('srcH')], [t('src8')], [t('dgHint')]], t('shSrc'), [140]);
+  if (he()) wb.Workbook = {Views: [{RTL: true}]};
+  return {wb, filename: `${t('fileBase')}-${t('dgFile')}-${d.f}-${todayStr()}.xlsx`};
 }
 let DL = null;
 // ---------- Chart images ----------
@@ -1301,6 +1578,7 @@ function figSpec(id){
   if (id === 'comp') return {title: $('comp-title').textContent, stack: $('comp').querySelector('.stack'), key: $('comp').querySelector('.key')};
   if (id === 'proj') return {title: t('projH'), sub: t('projNote'), rows: $('proj')};
   if (id === 'income') return {title: t('incomeH'), rows: $('incomebars')};
+  if (id === 'dig') return {title: `${t('digH')} · ${L(DF[S.d.f])}`, sub: $('dg-sum').textContent, sub2: `${$('dg-big').textContent} ${t('dgBigLab')}`, svg: $('dsvg'), rows: $('dg-bars'), rowsTitle: t('dgCmpH')};
   if (id === 'sim') return {title: `${t('simH')} · ${scope}`, sub: `${$('r-twh').textContent} ${t('twhLab')} (${$('r-pj').textContent})`, sub2: $('r-area').textContent, stack: $('r-stack'), key: $('r-key'), rows: $('r-bars'), rowsTitle: t('againstH')};
   const ttl = {'rk-c':'top20', 'rk-r':'regions', 'rk-f':'byFs'}[id];
   return {title: `${t('rankH')}: ${t(ttl)}`, sub: `${S.rank==='twh'?t('totTwh'):t('shareUse')} · ${simA}`, rows: $(id)};
@@ -1380,8 +1658,8 @@ async function exportImage(id, btn){
     let fig; try { fig = buildFigure(figSpec(id)); } finally { prev == null ? root.removeAttribute('data-theme') : root.setAttribute('data-theme', prev); }
     const isSvg = btn.dataset.fmt === 'svg';
     const data = isSvg ? '<?xml version="1.0" encoding="UTF-8"?>\n' + fig.svg : await svgToPng(fig.svg, fig.W, fig.H, fig.scale);
-    const slug = S.scope === 'W' ? 'world' : S.scope.toLowerCase();
-    const filename = `${t('fileBase')}-${id}-${slug}-${todayStr()}.${isSvg ? 'svg' : 'png'}`;
+    const slug = id === 'dig' ? S.d.f : S.scope === 'W' ? 'world' : S.scope.toLowerCase();
+    const filename = `${t('fileBase')}-${id === 'dig' ? t('dgFile') : id}-${slug}-${todayStr()}.${isSvg ? 'svg' : 'png'}`;
     const res = await DL.save({filename, data});
     imgMsg(res?.status === 'saved' ? t('imgDone', {f: filename}) : '');
   } catch(err){
@@ -1395,7 +1673,7 @@ async function exportXLSX(n){
   if (!C) return;
   msg.textContent = t('xlsBusy'); btn.disabled = true;
   try {
-    const X = await loadXLSX(), {wb, filename} = buildWorkbook(X);
+    const X = await loadXLSX(), {wb, filename} = n === 3 ? buildDigBook(X) : buildWorkbook(X);
     const data = X.write(wb, {bookType:'xlsx', type:'array'});
     const res = await DL.save({filename, data});
     msg.textContent = res?.status === 'saved' ? t('xlsDone', {f:filename}) : '';
@@ -1414,7 +1692,7 @@ const browserDL = { save: async ({filename, data}) => {
 Promise.resolve(window.claude?.use ? window.claude.use('downloads') : browserDL).then(dl => {
   if (!dl) return; DL = dl; document.body.classList.add('can-dl');
   for (const e of document.querySelectorAll('.exp')) e.hidden = false;
-  $('xls1').onclick = () => exportXLSX(1); $('xls2').onclick = () => exportXLSX(2);
+  $('xls1').onclick = () => exportXLSX(1); $('xls2').onclick = () => exportXLSX(2); $('xls3').onclick = () => exportXLSX(3);
 }).catch(() => {});
 
 async function load(){
