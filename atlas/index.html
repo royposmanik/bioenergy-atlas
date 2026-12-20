@@ -359,6 +359,7 @@ body:not(.can-dl) .figb{display:none}
   <div class="card" style="margin-top:20px">
    <h3 data-t="dgGlance">The plant at a glance</h3>
    <div class="dgscroll scroll"><svg id="dsvg" class="dsvg" role="img" data-ta="dgSvgAria" aria-label="Flow diagram of the plant"></svg></div>
+   <div class="figb"><button class="img" data-fig="flow" data-t="img">Save as PNG</button><button class="img" data-fig="flow" data-fmt="svg" data-t="imgSvg">Save as SVG</button></div>
    <p class="small mute" style="margin:0" data-t="dgHint">For screening and early design.</p>
   </div>
  </div>
@@ -1597,6 +1598,7 @@ function figSpec(id){
   if (id === 'comp') return {title: $('comp-title').textContent, stack: $('comp').querySelector('.stack'), key: $('comp').querySelector('.key')};
   if (id === 'proj') return {title: t('projH'), sub: t('projNote'), rows: $('proj')};
   if (id === 'income') return {title: t('incomeH'), rows: $('incomebars')};
+  if (id === 'flow') return {title: `${t('dgGlance')} · ${L(DF[S.d.f])}`, sub: $('dg-sum').textContent, sub2: `${cap(t('dgOV'))}: ${$('dg-out').children[0].querySelector('b').textContent} · ${$('dg-big').textContent} ${t('dgBigLab')}`, svg: $('dsvg')};
   if (id === 'dig') return {title: `${t('digH')} · ${L(DF[S.d.f])}`, sub: $('dg-sum').textContent, sub2: `${$('dg-big').textContent} ${t('dgBigLab')}`, svg: $('dsvg'), rows: $('dg-bars'), rowsTitle: t('dgCmpH')};
   if (id === 'sim') return {title: `${t('simH')} · ${scope}`, sub: `${$('r-twh').textContent} ${t('twhLab')} (${$('r-pj').textContent})`, sub2: $('r-area').textContent, stack: $('r-stack'), key: $('r-key'), rows: $('r-bars'), rowsTitle: t('againstH')};
   const ttl = {'rk-c':'top20', 'rk-r':'regions', 'rk-f':'byFs'}[id];
@@ -1677,8 +1679,8 @@ async function exportImage(id, btn){
     let fig; try { fig = buildFigure(figSpec(id)); } finally { prev == null ? root.removeAttribute('data-theme') : root.setAttribute('data-theme', prev); }
     const isSvg = btn.dataset.fmt === 'svg';
     const data = isSvg ? '<?xml version="1.0" encoding="UTF-8"?>\n' + fig.svg : await svgToPng(fig.svg, fig.W, fig.H, fig.scale);
-    const slug = id === 'dig' ? S.d.f : S.scope === 'W' ? 'world' : S.scope.toLowerCase();
-    const filename = `${t('fileBase')}-${id === 'dig' ? t('dgFile') : id}-${slug}-${todayStr()}.${isSvg ? 'svg' : 'png'}`;
+    const slug = id === 'dig' || id === 'flow' ? S.d.f : S.scope === 'W' ? 'world' : S.scope.toLowerCase();
+    const filename = `${t('fileBase')}-${id === 'dig' ? t('dgFile') : id === 'flow' ? t('dgFile') + '-diagram' : id}-${slug}-${todayStr()}.${isSvg ? 'svg' : 'png'}`;
     const res = await DL.save({filename, data});
     imgMsg(res?.status === 'saved' ? t('imgDone', {f: filename}) : '');
   } catch(err){
