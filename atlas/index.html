@@ -185,6 +185,20 @@ body:not(.can-dl) .figb{display:none}
 .dsvg .ah{fill:var(--mute)}
 .row.bio .tr i{background:var(--s6)}
 .row.fos .tr i{background:var(--mute)}
+html[lang=he] .m-en,html:not([lang=he]) .m-he{display:none}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:18px;align-items:start}
+.meth h3{margin-bottom:10px}
+.meth li{margin:0 0 12px}
+.meth ul{padding-inline-start:20px}
+.steps{padding-inline-start:22px;margin:0}
+.steps ul{margin:8px 0}
+.eq{margin:8px 0 4px;padding:8px 12px;background:var(--bg);border-radius:10px;font-size:15px;font-variant-numeric:tabular-nums;overflow-x:auto}
+.eq span{white-space:normal}
+html[lang=he] .eq{text-align:end}
+.mtbl{background:var(--bg);border-radius:10px;overflow:hidden}
+.mtbl th,.mtbl td{text-align:start;padding:8px 10px}
+.mtbl th{position:static;cursor:default;background:var(--bg)}
+@media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){header .top,.grid2,.sim{grid-template-columns:minmax(0,1fr)}.res{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}nav.scroll{position:static}}
 @media(max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}.fsrow .sl{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto}
  table{font-size:13px}}
@@ -216,7 +230,7 @@ body:not(.can-dl) .figb{display:none}
   </div>
  </div>
 </header>
-<nav class="scroll" data-ta="navAria" aria-label="Sections"><a href="#atlas" data-t="navMap">Map</a><a href="#trends" data-t="navTrends">Trends</a><a href="#waste" data-t="navWaste">Waste</a><a href="#builder" data-t="navBuilder">Chart builder</a><a href="#simulator" data-t="navSim">Digestion simulator</a><a href="#ranking" data-t="navRank">Ranking</a><a href="#digester" data-t="navDig">Digester design</a><a href="#sources" data-t="navSrc">Sources</a><button id="lang" lang="he">עברית</button></nav>
+<nav class="scroll" data-ta="navAria" aria-label="Sections"><a href="#atlas" data-t="navMap">Map</a><a href="#trends" data-t="navTrends">Trends</a><a href="#waste" data-t="navWaste">Waste</a><a href="#builder" data-t="navBuilder">Chart builder</a><a href="#simulator" data-t="navSim">Digestion simulator</a><a href="#ranking" data-t="navRank">Ranking</a><a href="#digester" data-t="navDig">Digester design</a><a href="#methods" data-t="navMeth">Methods</a><a href="#sources" data-t="navSrc">Sources</a><button id="lang" lang="he">עברית</button></nav>
 
 <section class="band" id="atlas">
  <div class="wrap">
@@ -365,6 +379,117 @@ body:not(.can-dl) .figb{display:none}
  </div>
 </section>
 
+<section class="band meth" id="methods" style="background:var(--panel)">
+ <div class="wrap">
+  <div lang="en" class="m-en">
+   <h2>How the energy is calculated</h2>
+   <p>The digester design tool works per day for one plant and converts to a year at the end. The digestion simulator applies the same chain to whole countries. The worked numbers use the digester tool's default case: 500 dairy cows, a mesophilic stirred tank, 25 days retention and 80% digester efficiency.</p>
+   <div class="mgrid">
+    <div>
+     <h3>Digester design</h3>
+     <ol class="steps">
+      <li><b>Waste collected.</b> Fresh waste = herd size × manure per animal per day × share collected. For food waste, tonnes a day × 1,000.
+       <div class="eq"><span dir="ltr">500 × 68 kg × 90% = 30,600 kg a day</span></div></li>
+      <li><b>Organic matter.</b> Total solids TS = fresh waste × TS%; volatile solids VS = TS × VS%.
+       <div class="eq"><span dir="ltr">30,600 × 12.5% = 3,825 kg TS · 3,825 × 84% = 3,213 kg VS a day</span></div></li>
+      <li><b>Methane</b>, by one of two methods:
+       <ul>
+        <li><b>From volatile solids:</b> CH₄ = VS × B₀ × efficiency.
+         <div class="eq"><span dir="ltr">3,213 × 0.24 × 0.80 = 617 m³ CH₄ a day</span></div></li>
+        <li><b>From flow and organic carbon:</b> CH₄ = Q × (S<sub>in</sub> − S<sub>out</sub>) × M = Q × E × M × S<sub>in</sub>, where Q is the influent flow including dilution water, S<sub>in</sub> the total influent TOC, E the share of TOC removed, S<sub>out</sub> = S<sub>in</sub> × (1 − E), and M the methane made per kg of TOC removed. The defaults are set so both methods give about the same result.</li>
+       </ul>
+       Biogas = CH₄ ÷ methane share of the biogas.
+       <div class="eq"><span dir="ltr">617 ÷ 0.60 = 1,028 m³ biogas a day</span></div></li>
+      <li><b>Methane energy.</b> Methane is counted at its lower heating value, 35.8 MJ/m³ at 0 °C and 1 atm, which is 9.94 kWh/m³.
+       <div class="eq"><span dir="ltr">617 × 365 × 9.94 kWh ≈ 2,240 MWh a year</span></div></li>
+      <li><b>Electricity.</b> Gross = methane energy × electrical efficiency. Engine size = gross ÷ running hours (gas storage lets the engine burn all the gas while it runs). Net = gross × (1 − the plant's own use).
+       <div class="eq"><span dir="ltr">2,240 × 38% = 851 MWh · 851,000 kWh ÷ 8,000 h ≈ 106 kW · 851 × (1 − 8%) = 783 MWh a year, net</span></div></li>
+      <li><b>Heat.</b> Engine heat = methane energy × heat efficiency. Warming the digester = feed mass, including dilution water, × 4.19 kJ/kg·K × (digester − feed temperature), plus 25% for tank losses; an unheated lagoon needs none. Spare heat is what is left, and the share put to use counts as replacing a gas boiler.
+       <div class="eq"><span dir="ltr">2,240 × 45% = 1,008 MWh · 38,250 kg × 4.19 × (37 − 18) × 1.25 × 365 ≈ 386 MWh · 1,008 − 386 = 622 MWh spare</span></div></li>
+     </ol>
+    </div>
+    <div>
+     <h3>Carbon dioxide avoided</h3>
+     <table class="mtbl">
+      <thead><tr><th scope="col">Part</th><th scope="col">Tonnes a year</th></tr></thead>
+      <tbody>
+       <tr><td>Grid electricity</td><td><span dir="ltr">net electricity × grid carbon intensity</span></td></tr>
+       <tr><td>Heat</td><td><span dir="ltr">spare heat used × 0.202 t/MWh ÷ 0.90</span></td></tr>
+       <tr><td>Manure methane avoided</td><td><span dir="ltr">VS × 365 × B₀ × MCF × 0.67 kg/m³ × 28</span></td></tr>
+       <tr><td>Methane leaks (subtracted)</td><td><span dir="ltr">CH₄ × 365 × leak % × 0.67 × 28</span></td></tr>
+      </tbody>
+     </table>
+     <p class="small mute">28 is methane's 100-year global warming potential; 0.67 kg/m³ its density. The comparison chart multiplies the same net electricity by 1,000, 780 and 400 g CO₂/kWh for coal, oil and combined-cycle gas, and by the chosen country's grid intensity.</p>
+     <h3 style="margin-top:22px">Digestion simulator</h3>
+     <p>For each feedstock in a country:</p>
+     <div class="eq"><span dir="ltr">TWh a year = amount × VS per unit × share digested × BMP × 35.8 MJ/m³ ÷ (3.6 × 10⁹)</span></div>
+     <p>The amount comes from the data: food waste is World Bank waste generation × its organic share, manure is head of livestock × kg a day × 365, sewage sludge is people × 50 g a day. BMP is the methane yield in m³ CH₄ per kg VS, the same quantity as B₀. With combined heat and power, 38% becomes electricity and 45% heat, half of which counts as used; upgraded to biomethane, 97% of the methane is recovered.</p>
+     <h3 style="margin-top:22px">What the model leaves out</h3>
+     <ul>
+      <li>The plant's own electricity is a flat percentage, not worked out from pumps and mixers.</li>
+      <li>Tank heat losses are a flat 25%, not worked out from insulation.</li>
+      <li>Running hours size the engine but do not reduce the energy: all the gas is assumed stored and used.</li>
+      <li>Gas volumes are at 0 °C and 1 atm; at the gas's actual temperature a meter reads about 10% more.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+  <div lang="he" class="m-he">
+   <h2>איך מחושבת האנרגיה</h2>
+   <p>כלי תכנון המעכל מחשב ליום עבור מתקן אחד וממיר לשנה בסוף. סימולטור העיכול מפעיל את אותה שרשרת על מדינות שלמות. המספרים בדוגמה הם ברירת המחדל של כלי המעכל: 500 פרות חלב, מיכל מעורבב מזופילי, זמן שהייה של 25 ימים ונצילות מעכל של 80%.</p>
+   <div class="mgrid">
+    <div>
+     <h3>תכנון מעכל</h3>
+     <ol class="steps">
+      <li><b>הפסולת שנאספת.</b> הפסולת הטרייה היא גודל העדר כפול כמות הזבל לבעל חיים ליום כפול שיעור האיסוף. בפסולת מזון: טונות ליום × 1,000.
+       <div class="eq"><span dir="ltr">500 × 68 kg × 90% = 30,600 kg/day</span></div></li>
+      <li><b>החומר האורגני.</b> המוצקים הכוללים (TS) הם הפסולת הטרייה כפול אחוז ה-TS, והמוצקים הנדיפים (VS) הם ה-TS כפול אחוז ה-VS.
+       <div class="eq"><span dir="ltr">30,600 × 12.5% = 3,825 kg TS · 3,825 × 84% = 3,213 kg VS/day</span></div></li>
+      <li><b>מתאן</b>, באחת משתי שיטות:
+       <ul>
+        <li><b>לפי מוצקים נדיפים:</b> המתאן הוא מכפלת ה-VS בפוטנציאל B₀ ובנצילות המעכל.
+         <div class="eq"><span dir="ltr">3,213 × 0.24 × 0.80 = 617 m³ CH₄/day</span></div></li>
+        <li><b>לפי ספיקה ופחמן אורגני:</b> <span dir="ltr">CH₄ = Q × (S<sub>in</sub> − S<sub>out</sub>) × M = Q × E × M × S<sub>in</sub></span>, כאשר Q היא ספיקת הכניסה כולל מי הדילול, S<sub>in</sub> ה-TOC הכולל בכניסה, E החלק מה-TOC שמוסר, <span dir="ltr">S<sub>out</sub> = S<sub>in</sub> × (1 − E)</span>, ו-M נפח המתאן לק״ג TOC שהוסר. ערכי ברירת המחדל נקבעו כך ששתי השיטות נותנות תוצאה דומה.</li>
+       </ul>
+       הביוגז הוא המתאן חלקי ריכוז המתאן בביוגז.
+       <div class="eq"><span dir="ltr">617 ÷ 0.60 = 1,028 m³ biogas/day</span></div></li>
+      <li><b>אנרגיית המתאן.</b> המתאן נספר לפי ערך החום התחתון שלו, 35.8 MJ למ״ק ב-0°C ו-1 אטמוספרה, כלומר 9.94 קוט״ש למ״ק.
+       <div class="eq"><span dir="ltr">617 × 365 × 9.94 kWh ≈ 2,240 MWh/year</span></div></li>
+      <li><b>חשמל.</b> ברוטו = אנרגיית המתאן × נצילות חשמלית. הספק המנוע = ברוטו ÷ שעות הפעולה (אגירת גז מאפשרת למנוע לשרוף את כל הגז בזמן שהוא פועל). נטו = ברוטו × (1 − הצריכה העצמית).
+       <div class="eq"><span dir="ltr">2,240 × 38% = 851 MWh · 851,000 kWh ÷ 8,000 h ≈ 106 kW · 851 × (1 − 8%) = 783 MWh/year net</span></div></li>
+      <li><b>חום.</b> חום המנוע = אנרגיית המתאן × נצילות תרמית. חימום המעכל = מסת ההזנה, כולל מי הדילול, × 4.19 kJ לק״ג·K × (טמפרטורת המעכל − טמפרטורת ההזנה), ועוד 25% לאיבודי חום מהמיכל; לגונה לא מחוממת לא צריכה חימום. עודף החום הוא מה שנשאר, והחלק המנוצל ממנו נספר כמחליף דוד גז.
+       <div class="eq"><span dir="ltr">2,240 × 45% = 1,008 MWh · 38,250 kg × 4.19 × (37 − 18) × 1.25 × 365 ≈ 386 MWh · 1,008 − 386 = 622 MWh spare</span></div></li>
+     </ol>
+    </div>
+    <div>
+     <h3>פחמן דו-חמצני שנחסך</h3>
+     <table class="mtbl">
+      <thead><tr><th scope="col">רכיב</th><th scope="col">טונות בשנה</th></tr></thead>
+      <tbody>
+       <tr><td>חשמל מהרשת</td><td><span dir="ltr">net electricity × grid carbon intensity</span></td></tr>
+       <tr><td>חום</td><td><span dir="ltr">spare heat used × 0.202 t/MWh ÷ 0.90</span></td></tr>
+       <tr><td>מתאן מזבל שנחסך</td><td><span dir="ltr">VS × 365 × B₀ × MCF × 0.67 kg/m³ × 28</span></td></tr>
+       <tr><td>דליפות מתאן (מופחתות)</td><td><span dir="ltr">CH₄ × 365 × leak % × 0.67 × 28</span></td></tr>
+      </tbody>
+     </table>
+     <p class="small mute">28 הוא פוטנציאל ההתחממות של מתאן ל-100 שנה; 0.67 ק״ג למ״ק הוא הצפיפות שלו. תרשים ההשוואה מכפיל את אותו חשמל נטו ב-1,000, 780 ו-400 גרם CO₂ לקוט״ש עבור פחם, מזוט וגז במחזור משולב, ובעוצמת הפחמן של רשת המדינה שנבחרה.</p>
+     <h3 style="margin-top:22px">סימולטור העיכול</h3>
+     <p>לכל סוג פסולת במדינה:</p>
+     <div class="eq"><span dir="ltr">TWh/year = amount × VS per unit × share digested × BMP × 35.8 MJ/m³ ÷ (3.6 × 10⁹)</span></div>
+     <p>הכמות לקוחה מהנתונים: פסולת מזון היא ייצור הפסולת של הבנק העולמי × החלק האורגני, זבל הוא מספר בעלי החיים × ק״ג ליום × 365, ובוצת שפכים היא מספר התושבים × 50 גרם ליום. BMP הוא תפוקת המתאן במ״ק CH₄ לק״ג VS, אותו גודל כמו B₀. בייצור משולב 38% הופכים לחשמל ו-45% לחום, שמחציתו נספרת כמנוצלת; בשדרוג לביומתאן 97% מהמתאן מנוצלים.</p>
+     <h3 style="margin-top:22px">מה המודל לא כולל</h3>
+     <ul>
+      <li>צריכת החשמל העצמית היא אחוז קבוע, לא חישוב של משאבות ומערבלים.</li>
+      <li>איבודי החום מהמיכל הם 25% קבועים, לא חישוב לפי הבידוד.</li>
+      <li>שעות הפעולה קובעות את גודל המנוע אבל לא מקטינות את האנרגיה: כל הגז נאגר ומנוצל.</li>
+      <li>נפחי הגז הם ב-0°C ו-1 אטמוספרה; בטמפרטורת הגז בפועל מונה יראה כ-10% יותר.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <footer class="band deep" id="sources">
  <div class="wrap">
   <h2 data-t="srcH">Sources and method</h2>
@@ -394,7 +519,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 // ---------- Text in both languages ----------
 const T = {
  en: {
-  navDig:'Digester design', digH:'Design a digester', digP:'Size an anaerobic digester for one farm or plant. Enter the herd and how much manure it produces, how digestible the waste is and how well the digester works. The tool returns the tank volume and dimensions, biogas, electricity and heat, and the carbon dioxide saved compared with fossil-fuel electricity.',
+  navMeth:'Methods', navDig:'Digester design', digH:'Design a digester', digP:'Size an anaerobic digester for one farm or plant. Enter the herd and how much manure it produces, how digestible the waste is and how well the digester works. The tool returns the tank volume and dimensions, biogas, electricity and heat, and the carbon dioxide saved compared with fossil-fuel electricity.',
   dgFarm:'Farm and waste', dgType:'Feedstock', dgN:'Herd size, {u}', dgNt:'Waste treated, tonnes a day', dgQ:'Manure discharge, kg per {u1} a day', dgCol:'Share of the manure collected',
   dgTS:'Total solids (TS), % of fresh mass', dgVS:'Volatile solids (VS), % of TS', dgB0:'Digestibility: methane potential B₀, m³ CH₄ per kg VS',
   dgBio:'About {p} of the volatile solids break down (0.50 m³ CH₄ per kg VS would be all of them).', dgEff:'Digester efficiency: share of the methane potential reached',
@@ -485,7 +610,7 @@ const T = {
   fileBase:'bioenergy-atlas', srcExtra:'Estimates are technical potentials for screening, not forecasts.',
  },
  he: {
-  navDig:'תכנון מעכל', digH:'תכנון מעכל', digP:'חישוב גודל של מעכל אנאירובי לחווה או למפעל אחד. מזינים את גודל העדר וכמות הזבל, את מידת הפריקות של הפסולת ואת נצילות המעכל, ומקבלים את נפח המיכל ומידותיו, ביוגז, חשמל וחום, ואת הפחמן הדו-חמצני שנחסך לעומת חשמל מדלק מאובנים.',
+  navMeth:'שיטות', navDig:'תכנון מעכל', digH:'תכנון מעכל', digP:'חישוב גודל של מעכל אנאירובי לחווה או למפעל אחד. מזינים את גודל העדר וכמות הזבל, את מידת הפריקות של הפסולת ואת נצילות המעכל, ומקבלים את נפח המיכל ומידותיו, ביוגז, חשמל וחום, ואת הפחמן הדו-חמצני שנחסך לעומת חשמל מדלק מאובנים.',
   dgFarm:'החווה והפסולת', dgType:'סוג הפסולת', dgN:'גודל העדר, {u}', dgNt:'כמות פסולת, טונות ליום', dgQ:'כמות זבל, ק״ג ל{u1} ליום', dgCol:'שיעור הזבל שנאסף',
   dgTS:'מוצקים כוללים (TS), % מהמסה הטרייה', dgVS:'מוצקים נדיפים (VS), % מה-TS', dgB0:'פריקות: פוטנציאל מתאן B₀, מ״ק CH₄ לק״ג VS',
   dgBio:'כ-{p} מהמוצקים הנדיפים מתפרקים (0.50 מ״ק CH₄ לק״ג VS הוא פירוק מלא).', dgEff:'נצילות המעכל: החלק מפוטנציאל המתאן שמושג',
